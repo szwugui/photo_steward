@@ -1,0 +1,32 @@
+# OS & System
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Logs & Temp
+*.log
+*.tmp
+*.bak
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Web
+node_modules/
+dist/
+build/
+.next/
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp

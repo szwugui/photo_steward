@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智能图片核对助手 | Visual Photo Steward</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="badge-pill">AI Builders Space · 自动识别与核对</div>
+      <h1>智能图片核对助手</h1>
+      <p class="subtitle">上传任意一张本地图片，系统将自动识别类别（消费小票 / 上线检查白板 / 嘉宾胸牌）并完成对应核对。</p>
+    </header>
+
+    <main class="grid">
+      <section class="card upload-card">
+        <h2>1. 上传图片</h2>
+        <label id="drop-zone" class="drop-zone" for="file-input">
+          <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+          <div id="drop-prompt" class="drop-prompt">
+            <div class="upload-icon">📷</div>
+            <p class="drop-title">点击选择或拖拽图片到这里</p>
+            <p class="drop-hint">支持 JPG / PNG / WebP / GIF（最大 10MB），无需手动选择分类</p>
+          </div>
+          <img id="preview-img" class="preview-img hidden" alt="预览图片" />
+        </label>
+
+        <div class="actions">
+          <button id="analyze-btn" class="btn primary" disabled>开始自动识别与核对</button>
+          <button id="reset-btn" class="btn secondary hidden">清空重置</button>
+        </div>
+
+        <div id="status-bar" class="status-bar hidden"></div>
+      </section>
+
+      <section class="card result-card">
+        <div class="result-header">
+          <h2>2. 核对结果</h2>
+          <span id="category-tag" class="category-tag hidden"></span>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <p>上传图片并点击“开始自动识别与核对”后，这里将展示结构化提取与核对结论。</p>
+          <ul class="capability-list">
+            <li><strong>消费小票</strong>：提取商品明细并精确复核金额加总是否正确</li>
+            <li><strong>上线检查白板</strong>：完整归纳待办事项并核对状态与清晰度</li>
+            <li><strong>活动嘉宾胸牌</strong>：核对姓名、分享主题与活动名称是否完整提取</li>
+          </ul>
+        </div>
+
+        <div id="result-content" class="result-content hidden"></div>
+
+        <details id="raw-json-wrap" class="raw-json-wrap hidden">
+          <summary>查看原始返回 JSON</summary>
+          <pre id="raw-json"></pre>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
